@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>為什麼「我覺得對方認知有問題」？｜台灣藍綠選民認知心理互動專題</title>
+  <meta name="description" content="以素樸實在論、偏見盲點、錯誤極化與台灣實證政治心理研究為基礎，透過互動實驗與動畫解說，探索藍綠選民如何互相看待彼此的認知。" />
+  <meta property="og:title" content="為什麼「我覺得對方認知有問題」？｜台灣藍綠選民認知心理互動專題" />
+  <meta property="og:description" content="互動動畫與心理實驗：從素樸實在論與偏見盲點，看懂台灣政治討論中彼此都覺得對方「看不清事實」的心理機制。" />
+  <meta property="og:type" content="website" />
+  <style>
+/* Curated Editorial Palette (Light Default + Dark Theme Support) */
+:root {
+  --bg: #f8f7f4;
+  --surface: #ffffff;
+  --surface-subtle: #f1efe9;
+  --text: #18181b;
+  --muted: #52525b;
+  --border: #e4e2dc;
+  --accent: #0f766e;
+  --accent-fg: #ffffff;
+  --blue: #2563eb;
+  --green: #16a34a;
+  --error: #dc2626;
+  --success: #15803d;
+  --shadow: 0 1px 2px rgba(24, 24, 27, 0.05), 0 6px 20px rgba(24, 24, 27, 0.04);
+}
+
+:root[data-theme="dark"] {
+  --bg: #111317;
+  --surface: #181b21;
+  --surface-subtle: #20242c;
+  --text: #f4f4f5;
+  --muted: #a1a1aa;
+  --border: #2a2f3a;
+  --accent: #2dd4bf;
+  --accent-fg: #0b1315;
+  --blue: #60a5fa;
+  --green: #4ade80;
+  --error: #f87171;
+  --success: #4ade80;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, -apple-system, sans-serif;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding: 0 1.5rem;
+  }
+}
+
+/* Reading Progress */
+.progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 50;
+  background: transparent;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.1s linear;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  height: 3.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.brand {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-size: 0.75rem;
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.site-nav a:hover {
+  color: var(--text);
+}
+
+.theme-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 6px;
+  width: 2rem;
+  height: 2rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.theme-btn:hover {
+  background: var(--surface-subtle);
+}
+
+/* Main & Sections */
+.main-content {
+  padding-top: 2.25rem;
+  padding-bottom: 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3.75rem;
+}
+
+.hero {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 2rem;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 0.65rem;
+}
+
+.hero-title {
+  margin: 0 0 1rem;
+  font-size: clamp(1.65rem, 3.6vw, 2.45rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.mobile-br {
+  display: inline;
+}
+
+@media (min-width: 640px) {
+  .mobile-br {
+    display: none;
+  }
+}
+
+.hero-lead {
+  margin: 0;
+  max-width: 44rem;
+  font-size: 0.975rem;
+  color: var(--muted);
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.tag-item {
+  font-size: 0.75rem;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.3rem 0.65rem;
+}
+
+.section-block {
+  scroll-margin-top: 4.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.section-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.03em;
+}
+
+.section-head h2 {
+  margin: 0.25rem 0 0.5rem;
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+
+.section-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Panels & Controls */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+@media (min-width: 640px) {
+  .panel {
+    padding: 1.5rem;
+  }
+}
+
+.panel-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.btn-group-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.toolbar-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.pill-btn, .primary-btn, .ghost-btn, .seg-btn {
+  font-family: inherit;
+  font-size: 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.pill-btn {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.pill-btn:hover {
+  color: var(--text);
+}
+
+.pill-btn.active {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.primary-btn {
+  padding: 0.45rem 0.85rem;
+  border: none;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+}
+
+.primary-btn:hover {
+  opacity: 0.9;
+}
+
+.ghost-btn {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+}
+
+.ghost-btn:hover {
+  color: var(--text);
+  background: var(--surface-subtle);
+}
+
+/* Stepper Grid */
+.stepper-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .stepper-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.step-card {
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font-family: inherit;
+  opacity: 0.55;
+  transition: opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.step-card.done {
+  opacity: 0.85;
+  background: var(--surface-subtle);
+}
+
+.step-card.active {
+  opacity: 1;
+  background: var(--surface-subtle);
+  border-color: var(--accent);
+}
+
+.step-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.step-sub {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+/* SVG Stage */
+.svg-scroll-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.stage-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+#theater-svg {
+  min-width: 540px;
+}
+
+.svg-surface {
+  fill: var(--bg);
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+
+.svg-green-box {
+  fill: var(--green);
+  fill-opacity: 0.09;
+  stroke: var(--green);
+  stroke-width: 1.5;
+}
+
+.svg-blue-box {
+  fill: var(--blue);
+  fill-opacity: 0.09;
+  stroke: var(--blue);
+  stroke-width: 1.5;
+}
+
+.svg-fg {
+  fill: var(--text);
+}
+
+.svg-muted {
+  fill: var(--muted);
+}
+
+.step-node {
+  transition: opacity 0.35s ease;
+}
+
+.step-inactive {
+  opacity: 0.24;
+}
+
+.step-active {
+  opacity: 1;
+}
+
+.anim-flow {
+  stroke-dasharray: 6 6;
+  animation: dashMarch 1.4s linear infinite;
+}
+
+@keyframes dashMarch {
+  to { stroke-dashoffset: -24; }
+}
+
+.caption-box {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  font-size: 0.875rem;
+}
+
+/* Two Column Grid */
+.two-col-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .two-col-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.panel-subhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.subhead-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.subhead-meta {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.seg-control {
+  display: inline-flex;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 2px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 0.32rem 0.65rem;
+  font-weight: 500;
+}
+
+.seg-btn.active {
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+}
+
+.note-text {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Sliders & Bars */
+.slider-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: 0.8rem;
+}
+
+.slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.slider-label-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.mono-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.comparison-box {
+  border-top: 1px solid var(--border);
+  padding-top: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.8rem;
+}
+
+.muted-small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.bar-primary {
+  background: var(--blue);
+}
+
+.bar-secondary {
+  background: var(--accent);
+}
+
+.benchmark-card {
+  margin-top: 0.35rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.78rem;
+}
+
+.benchmark-title {
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.benchmark-desc {
+  margin: 0;
+  color: var(--muted);
+}
+
+.benchmark-feedback {
+  margin-top: 0.45rem;
+  font-weight: 600;
+}
+
+/* Echo Control & Metrics */
+.echo-control {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.75rem;
+  flex: 1;
+  max-width: 340px;
+}
+
+.echo-control label {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.9rem;
+}
+
+@media (min-width: 640px) {
+  .metrics-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.metric-card {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.metric-value {
+  font-size: 1.15rem;
+  font-weight: 800;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  margin-top: 0.15rem;
+}
+
+.metric-value-sm {
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-top: 0.25rem;
+}
+
+/* Dialogue Branching */
+.dialogue-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  font-size: 0.9rem;
+}
+
+.dlg-step {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  animation: softPop 0.3s ease forwards;
+}
+
+.dlg-step.outcome-error {
+  border-left: 4px solid var(--error);
+}
+
+.dlg-step.outcome-success {
+  border-left: 4px solid var(--success);
+}
+
+.dlg-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+
+.dlg-step p {
+  margin: 0;
+}
+
+@keyframes softPop {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* References & Footer */
+.references-section {
+  scroll-margin-top: 4.25rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.75rem;
+}
+
+.references-section h2 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+}
+
+.ref-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.25rem 0 2rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-flow, .dlg-step {
+    animation: none !important;
+  }
+}
+
+</style>
+</head>
+<body>
+  <!-- Scroll reading progress bar -->
+  <div class="progress-track" aria-hidden="true">
+    <div id="scroll-progress" class="progress-fill"></div>
+  </div>
+
+  <!-- Top Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">政治認知心理學專題</a>
+      <nav class="site-nav" aria-label="章節導覽">
+        <a href="#theater">1. 動畫劇場</a>
+        <a href="#blindspot">2. 偏見盲點</a>
+        <a href="#polarization">3. 錯誤極化</a>
+        <a href="#dialogue">4. 對話分岔</a>
+        <a href="#sources">文獻來源</a>
+      </nav>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="切換深淺色主題" title="切換深淺色主題">
+        <span id="theme-icon">◐</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="container main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="eyebrow">互動式科普專題 ・ 社會認知心理學 × 台灣民主實證研究</div>
+      <h1 class="hero-title">為什麼我們總覺得，<br class="mobile-br" />「另一邊的認知有問題」？</h1>
+      <p class="hero-lead">
+        在台灣的社群留言、政論節目或家族群組裡，藍營與綠營支持者常在看完同一則新聞後，對彼此產生高度相似的困惑：「這麼明顯的事實，為什麼他們就是看不懂？」社會心理學研究指出，這種感受並非哪一方獨有的缺陷，而是人類大腦處理立場分歧時的共同機制：<strong>素樸實在論</strong>、<strong>偏見盲點</strong>與<strong>錯誤極化</strong>。
+      </p>
+      <div class="hero-tags">
+        <span class="tag-item">社會心理學：Ross &amp; Ward (1996) / Pronin et al. (2002)</span>
+        <span class="tag-item">台灣實證：TEDS / TCS / 政大選研中心研究</span>
+      </div>
+    </section>
+
+    <!-- PART 01: Animated Dual-Lens Theater -->
+    <section id="theater" class="section-block">
+      <div class="section-head">
+        <div class="section-kicker">PART 01 ・ 動畫機制拆解</div>
+        <h2>同一則新聞，如何裂解成兩個「客觀事實」？</h2>
+        <p class="section-desc">
+          依據史丹佛大學心理學家 Lee Ross 與 Andrew Ward（1996）提出的<strong>素樸實在論（Naïve Realism）</strong>，人們會將自己的主觀詮釋直接體驗為客觀現實。點擊「播放動畫解說」或切換情境，觀察這個過程如何在藍綠雙方身上對稱發生。
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-toolbar">
+          <div class="btn-group-wrap">
+            <span class="toolbar-label">討論情境：</span>
+            <button id="scen-0" class="pill-btn active" type="button">兩岸經貿與安全審查</button>
+            <button id="scen-1" class="pill-btn" type="button">能源轉型與電價預算</button>
+            <button id="scen-2" class="pill-btn" type="button">國會職權與制度制衡</button>
+          </div>
+          <div class="btn-group-wrap">
+            <button id="play-btn" class="primary-btn" type="button">▶ 播放動畫解說</button>
+            <button id="replay-btn" class="ghost-btn" type="button">重播</button>
+          </div>
+        </div>
+
+        <!-- 4-Step Interactive Stepper -->
+        <div class="stepper-grid" role="tablist" aria-label="動畫步驟">
+          <button id="step-tab-1" class="step-card active" type="button">
+            <div class="step-title">步驟 1：同一事件</div>
+            <div class="step-sub">雙方接收相同資訊</div>
+          </button>
+          <button id="step-tab-2" class="step-card" type="button">
+            <div class="step-title">步驟 2：認知濾鏡</div>
+            <div class="step-sub">既有經驗賦予意義</div>
+          </button>
+          <button id="step-tab-3" class="step-card" type="button">
+            <div class="step-title">步驟 3：素樸實在論</div>
+            <div class="step-sub">誤把解讀當成客觀</div>
+          </button>
+          <button id="step-tab-4" class="step-card" type="button">
+            <div class="step-title">步驟 4：缺陷歸因</div>
+            <div class="step-sub">認定對方認知有問題</div>
+          </button>
+        </div>
+
+        <!-- SVG Animated Stage -->
+        <div class="svg-scroll-wrap">
+          <svg id="theater-svg" viewBox="0 0 720 336" class="stage-svg" role="img" aria-label="素樸實在論雙向運作動畫圖">
+            <!-- Step 1 -->
+            <g id="svg-step-1" class="step-node step-active">
+              <rect x="145" y="10" width="430" height="56" rx="10" class="svg-surface" />
+              <text x="360" y="30" font-size="12" font-weight="700" class="svg-muted" text-anchor="middle">客觀輸入事件（同一則新聞 / 政策草案）</text>
+              <text id="svg-event-text" x="360" y="51" font-size="13" font-weight="600" class="svg-fg" text-anchor="middle"></text>
+            </g>
+
+            <!-- Flow paths -->
+            <g id="svg-paths-12" class="step-node">
+              <path d="M 270 66 C 240 92, 180 88, 175 114" fill="none" stroke="var(--green)" stroke-width="2.2" class="anim-flow" />
+              <path d="M 450 66 C 480 92, 540 88, 545 114" fill="none" stroke="var(--blue)" stroke-width="2.2" class="anim-flow" />
+            </g>
+
+            <!-- Step 2 -->
+            <g id="svg-step-2" class="step-node">
+              <rect x="40" y="116" width="270" height="64" rx="10" class="svg-green-box" />
+              <text x="175" y="137" font-size="12" font-weight="700" fill="var(--green)" text-anchor="middle">綠營支持者的脈絡詮釋（Construal）</text>
+              <text id="svg-green-frame" x="175" y="161" font-size="12" class="svg-fg" text-anchor="middle"></text>
+
+              <rect x="410" y="116" width="270" height="64" rx="10" class="svg-blue-box" />
+              <text x="545" y="137" font-size="12" font-weight="700" fill="var(--blue)" text-anchor="middle">藍營支持者的脈絡詮釋（Construal）</text>
+              <text id="svg-blue-frame" x="545" y="161" font-size="12" class="svg-fg" text-anchor="middle"></text>
+            </g>
+
+            <!-- Step 3 -->
+            <g id="svg-step-3" class="step-node">
+              <line x1="175" y1="180" x2="175" y2="206" stroke="var(--green)" stroke-width="2" />
+              <line x1="545" y1="180" x2="545" y2="206" stroke="var(--blue)" stroke-width="2" />
+
+              <rect x="55" y="206" width="240" height="46" rx="8" class="svg-surface" />
+              <text x="175" y="226" font-size="12" font-weight="700" class="svg-fg" text-anchor="middle">「我看到的就是客觀事實！」</text>
+              <text x="175" y="243" font-size="12" class="svg-muted" text-anchor="middle">主觀詮釋與客觀事件融為一體</text>
+
+              <rect x="425" y="206" width="240" height="46" rx="8" class="svg-surface" />
+              <text x="545" y="226" font-size="12" font-weight="700" class="svg-fg" text-anchor="middle">「我看到的就是客觀事實！」</text>
+              <text x="545" y="243" font-size="12" class="svg-muted" text-anchor="middle">主觀詮釋與客觀事件融為一體</text>
+            </g>
+
+            <!-- Step 4 -->
+            <g id="svg-step-4" class="step-node">
+              <path d="M 295 229 Q 360 255 420 286" fill="none" stroke="var(--green)" stroke-width="2" class="anim-flow" />
+              <path d="M 425 229 Q 360 255 300 286" fill="none" stroke="var(--blue)" stroke-width="2" class="anim-flow" />
+
+              <rect x="40" y="270" width="265" height="56" rx="10" class="svg-blue-box" />
+              <text x="172" y="290" font-size="12" font-weight="700" fill="var(--blue)" text-anchor="middle">藍營對綠營的認知推論</text>
+              <text id="svg-blue-attr" x="172" y="311" font-size="12" class="svg-fg" text-anchor="middle"></text>
+
+              <rect x="415" y="270" width="265" height="56" rx="10" class="svg-green-box" />
+              <text x="547" y="290" font-size="12" font-weight="700" fill="var(--green)" text-anchor="middle">綠營對藍營的認知推論</text>
+              <text id="svg-green-attr" x="547" y="311" font-size="12" class="svg-fg" text-anchor="middle"></text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="theater-caption" class="caption-box"></div>
+      </div>
+    </section>
+
+    <!-- PART 02: Bias Blind Spot Lab -->
+    <section id="blindspot" class="section-block">
+      <div class="section-head">
+        <div class="section-kicker">PART 02 ・ 互動實驗：為什麼我們看不見自己的偏誤？</div>
+        <h2>偏見盲點（Bias Blind Spot）與內省錯覺</h2>
+        <p class="section-desc">
+          普林斯頓大學心理學家 Emily Pronin、Daniel Lin 與 Lee Ross（2002）發現，超過 85% 的人認為自己比一般人更不易受偏誤影響；而 West 等人（2012）的研究進一步指出，高學歷與高認知能力並不會縮小這個盲點。切換下方檢查模式並測試你的直覺評分。
+        </p>
+      </div>
+
+      <div class="two-col-grid">
+        <!-- Left: Introspection Illusion Animation -->
+        <div class="panel">
+          <div class="panel-subhead">
+            <span class="subhead-title">大腦檢測偏誤的雙重標準</span>
+            <div class="seg-control">
+              <button id="inspect-self" class="seg-btn active" type="button">檢查自己</button>
+              <button id="inspect-other" class="seg-btn" type="button">檢查對立選民</button>
+            </div>
+          </div>
+
+          <svg viewBox="0 0 360 196" class="stage-svg" role="img" aria-label="內省錯覺機制示意圖">
+            <line x1="20" y1="94" x2="340" y2="94" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4" />
+            <text x="24" y="85" font-size="12" class="svg-muted">外顯層：言語、投票立場、內心自覺的動機</text>
+            <text x="24" y="110" font-size="12" class="svg-muted">無意識層：確認偏誤、選擇性記憶、群體認同</text>
+
+            <polygon id="spotlight-beam" points="180,14 90,90 270,90" fill="var(--accent)" fill-opacity="0.18" />
+            <circle cx="180" cy="18" r="7" fill="var(--accent)" />
+
+            <rect x="24" y="126" width="312" height="58" rx="8" class="svg-surface" />
+            <text id="inspect-title" x="180" y="148" font-size="12" font-weight="700" class="svg-fg" text-anchor="middle"></text>
+            <text id="inspect-sub" x="180" y="169" font-size="12" class="svg-muted" text-anchor="middle"></text>
+          </svg>
+
+          <p id="inspect-note" class="note-text"></p>
+        </div>
+
+        <!-- Right: Self-Evaluation Lab -->
+        <div class="panel">
+          <div class="panel-subhead">
+            <span class="subhead-title">互動自評：偏誤對誰的影響較大？</span>
+            <span class="subhead-meta">1 = 極少，9 = 極大</span>
+          </div>
+
+          <div class="slider-stack">
+            <div class="slider-row">
+              <div class="slider-label-line">
+                <label for="slider-self">「確認偏誤與同溫層」對<strong>你自己</strong>的影響：</label>
+                <span id="val-self" class="mono-val">4.0</span>
+              </div>
+              <input id="slider-self" type="range" min="1" max="9" step="0.5" value="4" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-label-line">
+                <label for="slider-other">「確認偏誤與同溫層」對<strong>對立陣營選民</strong>的影響：</label>
+                <span id="val-other" class="mono-val">7.0</span>
+              </div>
+              <input id="slider-other" type="range" min="1" max="9" step="0.5" value="7" />
+            </div>
+          </div>
+
+          <div class="comparison-box">
+            <div class="slider-label-line">
+              <span class="muted-small">你的評分落差（他評 − 自評）</span>
+              <span id="gap-user-text" class="mono-val">+3.0</span>
+            </div>
+            <div class="bar-track" aria-label="自評分數條">
+              <div id="bar-user-self" class="bar-fill bar-primary"></div>
+            </div>
+            <div class="bar-track" aria-label="他評分數條">
+              <div id="bar-user-other" class="bar-fill bar-secondary"></div>
+            </div>
+
+            <div class="benchmark-card">
+              <div class="benchmark-title">對照 Pronin, Lin &amp; Ross (2002) 經典實驗基準</div>
+              <p class="benchmark-desc">
+                受試者自評受 8 種認知偏誤影響平均為 <strong>5.31 分</strong>，評「一般人」則達 <strong>6.75 分</strong>（落差 +1.44）。
+              </p>
+              <div id="user-blindspot-feedback" class="benchmark-feedback"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 03: False Polarization Explorer -->
+    <section id="polarization" class="section-block">
+      <div class="section-head">
+        <div class="section-kicker">PART 03 ・ 連續動畫模擬：被放大的敵意距離</div>
+        <h2>錯誤極化（False Polarization）與台灣同溫層效應</h2>
+        <p class="section-desc">
+          根據「台灣選舉與民主化調查（TEDS）」與政大選研中心研究員蕭怡靖（2014、2019）的分析，台灣民眾在傳統左右光譜上其實多數偏溫和；但因國家認同與政黨競爭，加上同溫層新聞消費放大的<strong>敵意媒體知覺</strong>（TCS 資料庫研究），讓人們高估對立面的極端性。試著切換視角並拖動同溫層強度滑桿。
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-toolbar">
+          <div class="seg-control" role="group" aria-label="立場視角">
+            <button id="pol-actual" class="seg-btn active" type="button">研究實況分佈</button>
+            <button id="pol-blue" class="seg-btn" type="button">藍營知覺視角</button>
+            <button id="pol-green" class="seg-btn" type="button">綠營知覺視角</button>
+          </div>
+
+          <div class="echo-control">
+            <label for="echo-slider">同溫層與情緒動員強度</label>
+            <input id="echo-slider" type="range" min="0" max="100" value="35" />
+            <span id="echo-val" class="mono-val">35%</span>
+          </div>
+        </div>
+
+        <div class="svg-scroll-wrap">
+          <svg viewBox="0 0 680 218" class="stage-svg" role="img" aria-label="台灣藍綠選民立場分佈動畫圖">
+            <line x1="40" y1="168" x2="640" y2="168" stroke="var(--border)" stroke-width="1.5" />
+            <line x1="340" y1="28" x2="340" y2="168" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4" />
+
+            <text x="40" y="192" font-size="12" class="svg-muted" text-anchor="start">深綠端</text>
+            <text x="340" y="192" font-size="12" class="svg-muted" text-anchor="middle">中間溫和 / 跨陣營共識交集區</text>
+            <text x="640" y="192" font-size="12" class="svg-muted" text-anchor="end">深藍端</text>
+
+            <path id="pol-overlap" fill="var(--accent)" fill-opacity="0.22" d="" />
+            <path id="pol-green-fill" fill="var(--green)" fill-opacity="0.16" d="" />
+            <path id="pol-green-line" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linecap="round" d="" />
+            <path id="pol-blue-fill" fill="var(--blue)" fill-opacity="0.16" d="" />
+            <path id="pol-blue-line" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" d="" />
+
+            <text id="pol-green-label" x="210" y="34" font-size="12" font-weight="700" fill="var(--green)" text-anchor="middle"></text>
+            <text id="pol-blue-label" x="470" y="34" font-size="12" font-weight="700" fill="var(--blue)" text-anchor="middle"></text>
+          </svg>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-label">知覺中的共識交集</div>
+            <div id="metric-overlap" class="metric-value">52%</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">高估極端程度（錯誤極化）</div>
+            <div id="metric-fp" class="metric-value">低</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">社會距離與情感排斥風險</div>
+            <div id="metric-social" class="metric-value-sm">存在跨陣營共識基礎</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 04: Dialogue Branching Simulator -->
+    <section id="dialogue" class="section-block">
+      <div class="section-head">
+        <div class="section-kicker">PART 04 ・ 破解之道：對話分岔模擬</div>
+        <h2>為什麼「丟證據給對方看」常越辯越極端？</h2>
+        <p class="section-desc">
+          Ross &amp; Ward（1996）與 Pronin &amp; Hazel（2023）皆提醒：當雙方都帶著素樸實在論爭論時，直接指正邏輯往往觸發防衛心理。切換以下兩種家族群組溝通策略，觀察互動走向。
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-toolbar">
+          <div class="btn-group-wrap">
+            <button id="strat-a" class="pill-btn active" type="button">策略 A：直接反駁與貼懶人包（常見失效模式）</button>
+            <button id="strat-b" class="pill-btn" type="button">策略 B：承認共同關切、分離「意圖與視角」（去偏見策略）</button>
+          </div>
+        </div>
+        <div id="dialogue-stage" class="dialogue-stage"></div>
+      </div>
+    </section>
+
+    <!-- PART 05: References -->
+    <section id="sources" class="references-section">
+      <h2>研究出處與參考文獻（維持學術中立與實證基礎）</h2>
+      <ul class="ref-list">
+        <li>Ross, L., &amp; Ward, A. (1996). <em>Naive realism in everyday life: Implications for social conflict and misunderstanding.</em> In E. S. Reed, E. Turiel, &amp; T. Brown (Eds.), Values and knowledge.</li>
+        <li>Robinson, R. J., Keltner, D., Ward, A., &amp; Ross, L. (1995). <em>Actual versus assumed differences in construal: "Naive realism" in intergroup perception and conflict.</em> Journal of Personality and Social Psychology, 68(3), 404–417.</li>
+        <li>Pronin, E., Lin, D. Y., &amp; Ross, L. (2002). <em>The bias blind spot: Perceptions of bias in self versus others.</em> Personality and Social Psychology Bulletin, 28(3), 369–381.</li>
+        <li>Pronin, E., &amp; Kugler, M. B. (2007). <em>Valuing thoughts, ignoring behavior: The introspection illusion as a source of the bias blind spot.</em> Journal of Experimental Social Psychology, 43(4), 565–578.</li>
+        <li>West, R. F., Meserve, R. J., &amp; Stanovich, K. E. (2012). <em>Cognitive sophistication does not attenuate the bias blind spot.</em> Journal of Personality and Social Psychology, 103(3), 506–519.</li>
+        <li>Pronin, E., &amp; Hazel, L. (2023). <em>Humans' bias blind spot and its societal significance.</em> Current Directions in Psychological Science, 32(5), 402–409.</li>
+        <li>蕭怡靖（2014）。〈從政黨情感溫度計解析台灣民眾的政治極化〉，《選舉研究》，21(1)，1–34。（採用 TEDS 台灣選舉與民主化調查資料）</li>
+        <li>蕭怡靖（2019）。〈台灣民眾的政黨極化及其對民主態度的影響〉，《台灣政治學刊》，23(2)。（基於社會認同與社會距離之台灣情感極化研究）</li>
+        <li>Asian Journal of Communication (2022). <em>Actual and perceived polarization on independence-unification issue among Taiwanese citizens.</em></li>
+        <li>臺灣傳播調查資料庫（TCS）：新聞使用、同溫層討論、相對敵意媒體知覺與台灣情感極化中介研究。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>台灣政治認知心理互動專題 ・ 以實證心理學與本土調查研究為基礎</span>
+    </div>
+  </footer>
+
+  <script>
+// ==========================================
+// Theme & Scroll Progress
+// ==========================================
+(function initTheme() {
+  const root = document.documentElement;
+  const saved = localStorage.getItem('theme');
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const initial = saved || (prefersDark ? 'dark' : 'light');
+  root.setAttribute('data-theme', initial);
+  updateThemeIcon(initial);
+
+  document.getElementById('theme-toggle').addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    updateThemeIcon(next);
+  });
+})();
+
+function updateThemeIcon(theme) {
+  const icon = document.getElementById('theme-icon');
+  if (icon) icon.textContent = theme === 'dark' ? '☀' : '☾';
+}
+
+window.addEventListener('scroll', () => {
+  const doc = document.documentElement;
+  const maxScroll = doc.scrollHeight - doc.clientHeight;
+  const pct = maxScroll > 0 ? (doc.scrollTop / maxScroll) * 100 : 0;
+  const bar = document.getElementById('scroll-progress');
+  if (bar) bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+}, { passive: true });
+
+// ==========================================
+// PART 1: Animated Dual-Lens Theater
+// ==========================================
+const SCENARIOS = [
+  {
+    event: '「行政院與立法院協商兩岸經貿與安全審查修正案」',
+    greenFrame: '先問：這會不會削弱主權防線與國安把關？',
+    blueFrame: '先問：這會不會阻礙民間交流與經貿穩定？',
+    greenAttr: '「對方只顧眼前利益、被統戰資訊誤導！」',
+    blueAttr: '「對方意識形態掛帥、故意製造兩岸緊張！」'
+  },
+  {
+    event: '「經濟部公布明年能源配比調整與台電財務補貼方案」',
+    greenFrame: '先問：是否符合淨零減碳與非核家園長期目標？',
+    blueFrame: '先問：供電是否穩定、納稅人補貼是否合理？',
+    greenAttr: '「對方抗拒永續轉型、被舊能源利益綁架！」',
+    blueAttr: '「對方罔顧民生電價、被政黨口號蒙蔽！」'
+  },
+  {
+    event: '「立法院表決通過國會調查權與人事同意權修法草案」',
+    greenFrame: '先問：是否破壞權力分立與侵害人民隱私？',
+    blueFrame: '先問：是否強化監督行政權與揭弊透明度？',
+    greenAttr: '「對方意圖擴權癱瘓憲政、不顧民主程序！」',
+    blueAttr: '「對方怕被查弊端、護航執政團隊到底！」'
+  }
+];
+
+const STEP_CAPTIONS = {
+  1: '<strong>步驟 1（同一客觀輸入）：</strong>藍綠兩位選民在滑手機時，看見了完全相同的新聞標題與條文摘要。在這個瞬間，資訊本身還沒有貼上情緒標籤。',
+  2: '<strong>步驟 2（脈絡建構 Construal）：</strong>兩人的大腦自動調動過去的歷史記憶、價值優先序與生活經驗來解讀同一則新聞——綠營優先檢視「主權／轉型／制衡風險」，藍營優先檢視「經濟／民生／監督成本」。',
+  3: '<strong>步驟 3（素樸實在論啟動）：</strong>Ross &amp; Ward (1996) 指出，我們不會意識到自己「正在詮釋」，而是直接把詮釋結果體驗為「白紙黑字的客觀現實」。兩邊都深信自己是就事論事。',
+  4: '<strong>步驟 4（對稱的缺陷歸因）：</strong>既然「我看見的是顯而易見的事實」，那反對我的人就不可能也是理性客觀的——於是在毫無惡意察覺下，雙方同時推論「對方被洗腦、資訊不足或有偏見」。'
+};
+
+let currentStep = 1;
+let playTimer = null;
+
+function selectScenario(idx) {
+  const s = SCENARIOS[idx];
+  document.getElementById('svg-event-text').textContent = s.event;
+  document.getElementById('svg-green-frame').textContent = s.greenFrame;
+  document.getElementById('svg-blue-frame').textContent = s.blueFrame;
+  document.getElementById('svg-green-attr').textContent = s.greenAttr;
+  document.getElementById('svg-blue-attr').textContent = s.blueAttr;
+
+  [0, 1, 2].forEach(i => {
+    document.getElementById('scen-' + i).classList.toggle('active', i === idx);
+  });
+}
+
+function goToStep(step) {
+  currentStep = step;
+  const targets = [
+    { id: 'svg-step-1', min: 1 },
+    { id: 'svg-paths-12', min: 2 },
+    { id: 'svg-step-2', min: 2 },
+    { id: 'svg-step-3', min: 3 },
+    { id: 'svg-step-4', min: 4 }
+  ];
+
+  targets.forEach(item => {
+    const el = document.getElementById(item.id);
+    el.classList.toggle('step-active', step >= item.min);
+    el.classList.toggle('step-inactive', step < item.min);
+  });
+
+  for (let i = 1; i <= 4; i++) {
+    const tab = document.getElementById('step-tab-' + i);
+    tab.classList.toggle('active', i === step);
+    tab.classList.toggle('done', i < step);
+  }
+
+  document.getElementById('theater-caption').innerHTML = STEP_CAPTIONS[step];
+}
+
+function stopPlay() {
+  if (playTimer) {
+    clearInterval(playTimer);
+    playTimer = null;
+  }
+  document.getElementById('play-btn').textContent = '▶ 播放動畫解說';
+}
+
+function togglePlay() {
+  if (playTimer) {
+    stopPlay();
+    return;
+  }
+  if (currentStep >= 4) goToStep(1);
+  document.getElementById('play-btn').textContent = '❚❚ 暫停播放';
+  playTimer = setInterval(() => {
+    if (currentStep < 4) {
+      goToStep(currentStep + 1);
+    } else {
+      stopPlay();
+    }
+  }, 2400);
+}
+
+function resetTheater() {
+  stopPlay();
+  goToStep(1);
+  togglePlay();
+}
+
+[0, 1, 2].forEach(i => {
+  document.getElementById('scen-' + i).addEventListener('click', () => selectScenario(i));
+});
+[1, 2, 3, 4].forEach(s => {
+  document.getElementById('step-tab-' + s).addEventListener('click', () => {
+    stopPlay();
+    goToStep(s);
+  });
+});
+document.getElementById('play-btn').addEventListener('click', togglePlay);
+document.getElementById('replay-btn').addEventListener('click', resetTheater);
+
+// ==========================================
+// PART 2: Bias Blind Spot Lab
+// ==========================================
+function setInspect(mode) {
+  const beam = document.getElementById('spotlight-beam');
+  const title = document.getElementById('inspect-title');
+  const sub = document.getElementById('inspect-sub');
+  const note = document.getElementById('inspect-note');
+  const btnSelf = document.getElementById('inspect-self');
+  const btnOther = document.getElementById('inspect-other');
+
+  if (mode === 'self') {
+    beam.setAttribute('points', '180,14 90,90 270,90');
+    title.textContent = '向內搜尋動機：「我沒有惡意，所以我是客觀的」';
+    sub.textContent = '無意識偏誤不會發出警報，內省看不到底層偏誤';
+    note.textContent = 'Pronin & Kugler (2007) 發現：檢視自己時，人習慣「內省」自己的想法與善意。因為認知偏誤大多自動且無意識運作，內省找不到偏頗動機，便錯以為自己完全免疫。';
+    btnSelf.classList.add('active');
+    btnOther.classList.remove('active');
+  } else {
+    beam.setAttribute('points', '180,14 35,122 325,122');
+    title.textContent = '向外觀察行為：「他立場跟我不同，一定是被偏誤左右」';
+    sub.textContent = '看不到對方的善意內省，直接把分歧歸因於偏見或洗腦';
+    note.textContent = '評估他人時，我們看不見對方內心的權衡與善意，只能看見對方的外顯立場。當立場與自己衝突時，便極易將對方的判斷直接歸因於「意識形態」或「受媒體操弄」。';
+    btnOther.classList.add('active');
+    btnSelf.classList.remove('active');
+  }
+}
+
+function updateBlindSpot() {
+  const s = parseFloat(document.getElementById('slider-self').value);
+  const o = parseFloat(document.getElementById('slider-other').value);
+  document.getElementById('val-self').textContent = s.toFixed(1);
+  document.getElementById('val-other').textContent = o.toFixed(1);
+
+  const diff = o - s;
+  const sign = diff > 0 ? '+' : '';
+  document.getElementById('gap-user-text').textContent = `${sign}${diff.toFixed(1)}`;
+  document.getElementById('bar-user-self').style.width = `${(s / 9) * 100}%`;
+  document.getElementById('bar-user-other').style.width = `${(o / 9) * 100}%`;
+
+  const fb = document.getElementById('user-blindspot-feedback');
+  if (diff > 0.5) {
+    fb.textContent = '▶ 你的直覺評分重現了「偏見盲點」：你傾向認為對立陣營比自己更容易受同溫層與偏誤影響。';
+  } else if (diff < -0.5) {
+    fb.textContent = '▶ 少見的逆向自評！你對自身認知偏誤的警覺高於對他人的推測，有助於降低無謂的對立歸因。';
+  } else {
+    fb.textContent = '▶ 你的評估相當對稱：承認自己與對立陣營選民同樣受到人類共同認知偏誤的影響。';
+  }
+}
+
+document.getElementById('inspect-self').addEventListener('click', () => setInspect('self'));
+document.getElementById('inspect-other').addEventListener('click', () => setInspect('other'));
+document.getElementById('slider-self').addEventListener('input', updateBlindSpot);
+document.getElementById('slider-other').addEventListener('input', updateBlindSpot);
+
+// ==========================================
+// PART 3: False Polarization Morphing Chart
+// ==========================================
+let polMode = 'actual';
+let echoIntensity = 35;
+let animState = { gMean: 274, gSig: 73, gH: 102, bMean: 406, bSig: 73, bH: 102 };
+let targetState = { ...animState };
+let rafId = null;
+
+function gaussianPoints(mean, sigma, height, xMin = 40, xMax = 640, baseY = 168) {
+  const pts = [];
+  const steps = 90;
+  for (let i = 0; i <= steps; i++) {
+    const x = xMin + (xMax - xMin) * (i / steps);
+    const z = (x - mean) / sigma;
+    const y = baseY - height * Math.exp(-0.5 * z * z);
+    pts.push([x, y]);
+  }
+  return pts;
+}
+
+function ptsToLine(pts) {
+  return pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+}
+
+function ptsToFill(pts, xMin = 40, xMax = 640, baseY = 168) {
+  return `${ptsToLine(pts)} L ${xMax} ${baseY} L ${xMin} ${baseY} Z`;
+}
+
+function computeTarget() {
+  const t = echoIntensity / 100;
+  if (polMode === 'actual') {
+    targetState = {
+      gMean: 282 - t * 24,
+      gSig: 76 - t * 8,
+      gH: 102,
+      bMean: 398 + t * 24,
+      bSig: 76 - t * 8,
+      bH: 102
+    };
+  } else if (polMode === 'blue') {
+    targetState = {
+      gMean: 175 - t * 65,
+      gSig: 46 - t * 18,
+      gH: 104 + t * 14,
+      bMean: 382 + t * 18,
+      bSig: 72 - t * 10,
+      bH: 94
+    };
+  } else {
+    targetState = {
+      gMean: 298 - t * 18,
+      gSig: 72 - t * 10,
+      gH: 94,
+      bMean: 505 + t * 65,
+      bSig: 46 - t * 18,
+      bH: 104 + t * 14
+    };
+  }
+}
+
+function renderCurves() {
+  const gPts = gaussianPoints(animState.gMean, animState.gSig, animState.gH);
+  const bPts = gaussianPoints(animState.bMean, animState.bSig, animState.bH);
+
+  document.getElementById('pol-green-line').setAttribute('d', ptsToLine(gPts));
+  document.getElementById('pol-green-fill').setAttribute('d', ptsToFill(gPts));
+  document.getElementById('pol-blue-line').setAttribute('d', ptsToLine(bPts));
+  document.getElementById('pol-blue-fill').setAttribute('d', ptsToFill(bPts));
+
+  const oPts = gPts.map((gp, i) => [gp[0], Math.max(gp[1], bPts[i][1])]);
+  document.getElementById('pol-overlap').setAttribute('d', ptsToFill(oPts));
+
+  const baseY = 168;
+  let gArea = 0, oArea = 0;
+  for (let i = 0; i < gPts.length; i++) {
+    gArea += (baseY - gPts[i][1]);
+    oArea += (baseY - oPts[i][1]);
+  }
+  const overlapPct = Math.max(1, Math.min(92, Math.round((oArea / Math.max(1, gArea)) * 100)));
+  document.getElementById('metric-overlap').textContent = overlapPct + '%';
+
+  const fpEl = document.getElementById('metric-fp');
+  const socEl = document.getElementById('metric-social');
+  if (polMode === 'actual') {
+    fpEl.textContent = overlapPct > 45 ? '低（貼近實況）' : '中低';
+    socEl.textContent = '存在跨陣營共識基礎';
+  } else if (overlapPct < 18) {
+    fpEl.textContent = '極高（嚴重扭曲）';
+    socEl.textContent = '高度戒備與社會距離（抗拒往來）';
+  } else if (overlapPct < 36) {
+    fpEl.textContent = '偏高';
+    socEl.textContent = '容易將對方視為「非理性極端者」';
+  } else {
+    fpEl.textContent = '中等';
+    socEl.textContent = '仍保留部分對談空間';
+  }
+
+  const gLbl = document.getElementById('pol-green-label');
+  const bLbl = document.getElementById('pol-blue-label');
+  gLbl.setAttribute('x', Math.max(115, Math.min(280, animState.gMean)));
+  bLbl.setAttribute('x', Math.min(565, Math.max(400, animState.bMean)));
+
+  if (polMode === 'actual') {
+    gLbl.textContent = '綠營選民實際分佈';
+    bLbl.textContent = '藍營選民實際分佈';
+  } else if (polMode === 'blue') {
+    gLbl.textContent = '知覺中的綠營（極端一致）';
+    bLbl.textContent = '自我認知（理性多元）';
+  } else {
+    gLbl.textContent = '自我認知（理性多元）';
+    bLbl.textContent = '知覺中的藍營（極端一致）';
+  }
+}
+
+function animateMorph() {
+  const lerp = 0.16;
+  let done = true;
+  ['gMean', 'gSig', 'gH', 'bMean', 'bSig', 'bH'].forEach(k => {
+    const diff = targetState[k] - animState[k];
+    if (Math.abs(diff) > 0.25) {
+      animState[k] += diff * lerp;
+      done = false;
+    } else {
+      animState[k] = targetState[k];
+    }
+  });
+  renderCurves();
+  if (!done) {
+    rafId = requestAnimationFrame(animateMorph);
+  } else {
+    rafId = null;
+  }
+}
+
+function triggerMorph() {
+  computeTarget();
+  if (!rafId) rafId = requestAnimationFrame(animateMorph);
+}
+
+function setPolMode(mode) {
+  polMode = mode;
+  ['actual', 'blue', 'green'].forEach(m => {
+    document.getElementById('pol-' + m).classList.toggle('active', m === mode);
+  });
+  triggerMorph();
+}
+
+document.getElementById('pol-actual').addEventListener('click', () => setPolMode('actual'));
+document.getElementById('pol-blue').addEventListener('click', () => setPolMode('blue'));
+document.getElementById('pol-green').addEventListener('click', () => setPolMode('green'));
+document.getElementById('echo-slider').addEventListener('input', (e) => {
+  echoIntensity = parseInt(e.target.value, 10);
+  document.getElementById('echo-val').textContent = echoIntensity + '%';
+  triggerMorph();
+});
+
+// ==========================================
+// PART 4: Dialogue Branching
+// ==========================================
+function setStrategy(strat) {
+  const btnA = document.getElementById('strat-a');
+  const btnB = document.getElementById('strat-b');
+  const stage = document.getElementById('dialogue-stage');
+
+  btnA.classList.toggle('active', strat === 'a');
+  btnB.classList.toggle('active', strat === 'b');
+
+  if (strat === 'a') {
+    stage.innerHTML = `
+      <div class="dlg-step">
+        <div class="dlg-label">1. 行動：在家族群組轉發反駁圖卡／新聞懶人包</div>
+        <p>「你們看新聞都不查證嗎？這篇數據寫得這麼清楚，怎麼還會相信那邊的說法！」</p>
+      </div>
+      <div class="dlg-step">
+        <div class="dlg-label">2. 對方大腦解讀（觸發敵意媒體與偏見盲點）</div>
+        <p>「這又是特定立場媒體做的圖卡。他果然被洗腦了，而且語氣充滿優越感，根本沒在聽別人說話。」</p>
+      </div>
+      <div class="dlg-step outcome-error">
+        <div class="dlg-label">結果：極化加深（Backfire / False Polarization）</div>
+        <p>雙方更確信「對方的認知果然有問題」，群組陷入冷戰或激烈爭吵，中間交集徹底隱形。</p>
+      </div>
+    `;
+  } else {
+    stage.innerHTML = `
+      <div class="dlg-step">
+        <div class="dlg-label">1. 行動：先區分「共同擔心」與「資訊來源差異」</div>
+        <p>「我們其實都在擔心台灣的未來和生活穩定，只是你更在意經濟／安全這塊風險，我比較擔心另一塊風險。你看到的那篇報導主要是從哪個角度切入的？」</p>
+      </div>
+      <div class="dlg-step">
+        <div class="dlg-label">2. 對方大腦解讀（降低防衛、鬆動錯誤極化）</div>
+        <p>「原來他不是故意唱反調，也不像網路上說的那麼極端，他其實也在乎我們共同在乎的事。」</p>
+      </div>
+      <div class="dlg-step outcome-success">
+        <div class="dlg-label">結果：將「認知缺陷」重新框架為「風險優先序不同」</div>
+        <p>符合 Pronin &amp; Hazel (2023) 的建議：當人意識到偏誤與立場濾鏡普遍存在於所有人身上，就較能把對方的「出發點善意」與「具體政策意見」分開看待。</p>
+      </div>
+    `;
+  }
+}
+
+document.getElementById('strat-a').addEventListener('click', () => setStrategy('a'));
+document.getElementById('strat-b').addEventListener('click', () => setStrategy('b'));
+
+// Initial render
+selectScenario(0);
+goToStep(1);
+setInspect('self');
+updateBlindSpot();
+setPolMode('actual');
+setStrategy('a');
+
+</script>
+</body>
+</html>
